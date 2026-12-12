@@ -9,8 +9,9 @@ small,footer{font:12px monospace;letter-spacing:.12em;color:#bcb9d8}small{color:
 #ghost{position:absolute;width:20%;left:66%;top:30%;filter:drop-shadow(0 8px 16px #4c1b8499);animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-14px)}}@media(prefers-reduced-motion:reduce){#ghost{animation:none}}
 @media(max-width:760px){main{padding:55px 7% 310px;align-items:start}main:before{background:linear-gradient(#100d32db,transparent 90%)}#ghost{width:150px;left:calc(50% - 75px);top:auto;bottom:105px}h1{font-size:15vw}footer{font-size:10px;letter-spacing:0}p{font-size:14px}}
+nav{display:flex;align-items:center;gap:18px;font-size:14px}nav a{color:#83ffe1}header{flex-wrap:wrap}@media(max-width:420px){header{padding:18px 4%;font-size:13px;gap:6px}nav{font-size:12px;gap:9px}button{padding:6px 8px}header b{margin-right:4px}}
 </style>
-<header><span><b>✦</b>Quantum Phantoms</span><button id="lang">EN</button></header>
+<header><span><b>✦</b>Quantum Phantoms</span><nav><a href="/cocr/" id="docs">CoCR 文档</a><button id="lang">EN</button></nav></header>
 <main><canvas aria-hidden="true"></canvas>
 <section><small>◆ INDEPENDENT GAMES</small><h1>Quantum<br>Phantoms</h1>
 <p id="intro">我们是一支独立游戏开发小队。<br>喜欢写奇怪的故事，把结局留给玩家。</p>
@@ -28,6 +29,7 @@ const toggle=document.querySelector('button')
 toggle.onclick=()=>{
  const en=toggle.textContent==='EN'
  document.documentElement.lang=en?'en':'zh-CN'
+ document.querySelector('#docs').textContent=en?'CoCR Docs':'CoCR 文档'
  toggle.textContent=en?'中文':'EN'
  document.querySelector('#intro').innerHTML=en?'We’re an indie game team. We write strange stories<br>and leave the endings up to you.':'我们是一支独立游戏开发小队。<br>喜欢写奇怪的故事，把结局留给玩家。'
  document.querySelector('#link').textContent=en?'Follow us on GitHub':'在 GitHub 上关注我们'
