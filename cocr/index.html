@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CoCR · Quantum Phantoms</title>
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; frame-src 'self' about:; base-uri 'none'; form-action 'none'"><title>CoCR · Quantum Phantoms</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0b20;color:#fff8ef;font:16px Arial,sans-serif;display:flex;flex-direction:column;min-height:100svh}
 header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 7%;gap:16px}header{font-weight:800}header b{color:#79ffe1;margin-right:10px}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{background:none;border:1px solid #777597;padding:7px 13px;border-radius:6px;font:14px monospace}main{position:relative;isolation:isolate;display:flex;align-items:center;flex:1;padding:90px 7% 140px;overflow:hidden;background:#25205c}
@@ -10,13 +10,13 @@ small,footer{font:12px monospace;letter-spacing:.12em;color:#bcb9d8}small{color:
 @keyframes float{50%{transform:translateY(-14px)}}@media(prefers-reduced-motion:reduce){#ghost{animation:none}}
 @media(max-width:760px){main{padding:55px 7% 310px;align-items:start}main:before{background:linear-gradient(#100d32db,transparent 90%)}#ghost{width:150px;left:calc(50% - 75px);top:auto;bottom:105px}h1{font-size:15vw}footer{font-size:10px;letter-spacing:0}p{font-size:14px}}
 nav{display:flex;align-items:center;gap:18px;font-size:14px}nav a{color:#83ffe1}header{flex-wrap:wrap}@media(max-width:420px){header{padding:18px 4%;font-size:13px;gap:6px}nav{font-size:12px;gap:9px}button{padding:6px 8px}header b{margin-right:4px}}
+input{width:100%;max-width:360px;display:block;padding:13px;background:#141336;color:white;border:1px solid #aba1ec;margin:12px 0 16px;border-radius:6px}#open{font:bold 16px Arial;background:#83ffe1;color:#10132a;padding:13px 20px}#guide{color:#83ffe1;text-decoration:underline}section{max-width:100%}main{padding-block:35px}#reader{position:fixed;inset:0;background:#141336;z-index:3}#reader nav{height:56px;padding:0 3%;justify-content:space-between}iframe{width:100%;height:calc(100% - 56px);border:none;background:white}@media(max-width:760px){#ghost{display:none}section{background:#100d32ba;padding:16px}}
 </style>
 <header><span><b>✦</b>Quantum Phantoms</span><nav><a href="/" id="docs">← 首页</a><button id="lang">EN</button></nav></header>
 <main><canvas aria-hidden="true"></canvas>
 <section><small>◆ TEAM ACCESS</small><h1>CoCR</h1>
-<p id="intro">项目文档仅供有 CoCR 仓库读取权限的成员查看。<br>请先在 GitHub 登录获授权的账号。</p>
-<a class="primary" href="https://github.com/QuantumPhantoms/CoCR/tree/main/docs"><span id="link">打开 GitHub 文档目录</span>　↗</a>
-<p id="help" style="margin-top:25px;font-size:14px">看到 404？请检查当前账号，或联系项目管理员申请访问权限。</p></section>
+<p id="intro"></p><a id="guide" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer"></a>
+<input id="key" type="password" autocomplete="off" aria-label="GitHub fine-grained token" placeholder="github_pat_…"><button id="open"></button><p id="help" style="margin-top:18px;font-size:14px"></p><p id="status" role="status"></p></section>
 <svg id="ghost" viewBox="0 0 96 80" aria-hidden="true">
 <g fill="#80ffdf"><path d="M8 11h3v5h5v3h-5v5H8v-5H3v-3h5zM84 50h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/></g>
 <path fill="#b3a3ff" stroke="#251944" stroke-width="3" d="M23 67V30h5V20h6v-6h10V9h17v5h9v6h6v11h4v36H69v-6h-8v6H50v-6h-8v6H31v-6h-4v6z"/>
@@ -24,7 +24,7 @@ nav{display:flex;align-items:center;gap:18px;font-size:14px}nav a{color:#83ffe1}
 <path fill="#211b46" d="M34 29h6v13h-6zm17 0h6v13h-6z"/><path fill="#ff96ae" d="M28 44h8v4h-8zm27 0h8v4h-8z"/>
 <path fill="none" stroke="#85ffeb" stroke-width="2" d="M25 44Q-24 89 53 57Q119 26 78 32"/><circle cx="19" cy="66" r="4" fill="#fff"/>
 </svg></main>
-<footer>© Quantum Phantoms<a href="https://github.com/orgs/QuantumPhantoms/repositories">Repositories ↗</a></footer>
+<div id="reader" hidden><nav><button id="home">CoCR · 目录 / Index</button><button id="back">←</button><button id="exit">退出 / Exit</button></nav><iframe title="CoCR" sandbox="allow-same-origin"></iframe></div><footer>© Quantum Phantoms<a href="https://github.com/orgs/QuantumPhantoms/repositories">Repositories ↗</a></footer>
 <script>
 const toggle=document.querySelector('button')
 toggle.onclick=()=>{
@@ -32,9 +32,85 @@ toggle.onclick=()=>{
  document.documentElement.lang=en?'en':'zh-CN'
  document.querySelector('#docs').textContent=en?'← Home':'← 首页'
  toggle.textContent=en?'中文':'EN'
- document.querySelector('#intro').innerHTML=en?'Project documentation requires read access to CoCR.<br>Sign in to GitHub with your authorized account.':'项目文档仅供有 CoCR 仓库读取权限的成员查看。<br>请先在 GitHub 登录获授权的账号。'
- document.querySelector('#link').textContent=en?'Open docs on GitHub':'打开 GitHub 文档目录'
- document.querySelector('#help').textContent=en?'Seeing a 404? Check your account or contact the project admin for access.':'看到 404？请检查当前账号，或联系项目管理员申请访问权限。'
+ labels(en)
+}
+const $=id=>document.getElementById(id)
+function labels(en){
+ $('intro').textContent=en?'Read docs/main.html online. Use a short-lived fine-grained token for QuantumPhantoms → only CoCR → Contents: Read-only.':'在线阅读 docs/main.html。请创建短期细粒度令牌，选择 QuantumPhantoms → 仅 CoCR → Contents 只读。'
+ $('guide').textContent=en?'Create token on GitHub ↗':'前往 GitHub 创建令牌 ↗'
+ $('open').textContent=en?'Read documents':'进入文档'
+ $('help').textContent=en?'Only sent to GitHub API. Held in page memory until exit or refresh. Never use a broad token.':'令牌仅发送给 GitHub API，保留在当前页面内存中，退出或刷新即清除。请勿使用有写权限或可访问其他仓库的令牌。'
+}
+labels(false)
+let token='',stack=[],seq=0
+const frame=document.querySelector('iframe')
+async function read(path){
+ const r=await fetch('https://api.github.com/repos/QuantumPhantoms/CoCR/contents/docs/'+path+'?ref=main',{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github.raw+json'},credentials:'omit',cache:'no-store',redirect:'error'})
+ if(!r.ok)throw Error()
+ return r.text()
+}
+function resolve(path,href){
+ const base='https://docs.invalid/docs/'
+ const u=new URL(href,base+path)
+ if(!u.href.startsWith(base)||!/^[/a-zA-Z0-9_.%-]+$/.test(u.pathname)||/%(2e|2f|5c)/i.test(u.pathname))return ''
+ return u.pathname.slice(6)
+}
+function closeDocs(){
+ seq++;token='';$('key').value='';stack=[];frame.onload=null;frame.srcdoc='';$('reader').hidden=true;$('status').textContent='';$('open').disabled=false
+}
+window.addEventListener('pagehide',closeDocs)
+$('exit').onclick=closeDocs
+$('home').onclick=()=>show('main.html')
+$('back').onclick=()=>{if(stack.length>1){stack.pop();show(stack.pop())}}
+async function show(path){
+ const id=++seq
+ $('open').disabled=true;$('status').textContent='读取中 / Loading…'
+ try{
+ const [raw,css]=await Promise.all([read(path),read('templates/styles/reading.css')])
+ if(id!==seq)return
+ const d=new DOMParser().parseFromString('<!doctype html><body></body>','text/html')
+ if(path.endsWith('.md'))d.body.appendChild(d.createElement('pre')).textContent=raw
+ else{
+ const t=d.createElement('template');t.innerHTML=raw
+ d.body.append(t.content)
+ }
+ d.querySelectorAll('script,style,link,meta,base,iframe,object,embed,form,svg,math,template,button,input').forEach(e=>e.remove())
+ const links=[]
+ for(const e of d.body.querySelectorAll('*')){
+ const href=e.getAttribute('href')
+ for(const a of [...e.attributes])if(!['id','class','colspan','rowspan','open','alt','title'].includes(a.name))e.removeAttribute(a.name)
+ if(e.localName==='a'&&href){
+ if(href.startsWith('#'))e.setAttribute('href',href)
+ else{
+ const dest=resolve(path,href)
+ if(/\.(html|md)$/.test(dest)){e.setAttribute('href','#doc-'+links.length);links.push(dest)}
+ }
+ }
+ }
+ const style=d.createElement('style');style.textContent=css.replace(/</g,'')+' pre{white-space:pre-wrap;overflow-wrap:anywhere} body{overflow:auto!important}';d.head.append(style)
+ frame.onload=()=>{
+ if(id!==seq)return
+ const doc=frame.contentDocument
+ doc.addEventListener('click',ev=>{
+ const a=ev.target.closest('a');if(!a)return
+ ev.preventDefault()
+ const h=a.getAttribute('href')||''
+ if(/^#doc-\d+$/.test(h)&&links[+h.slice(5)])show(links[+h.slice(5)])
+ else doc.getElementById(h.slice(1))?.scrollIntoView()
+ })
+ }
+ frame.srcdoc='<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">'+d.documentElement.outerHTML
+ if(stack.at(-1)!==path)stack.push(path)
+ $('reader').hidden=false;$('status').textContent=''
+ }catch{
+ if(id!==seq)return
+ closeDocs();$('status').textContent='无法读取文件，请检查令牌、仓库权限及路径。 / Check token, access and file path.'
+ }finally{if(id===seq)$('open').disabled=false}
+}
+$('open').onclick=()=>{
+ token=$('key').value.trim();$('key').value=''
+ if(!token.startsWith('github_pat_')){token='';$('status').textContent='仅接受 GitHub fine-grained token';return}
+ show('main.html')
 }
 const c=document.querySelector('canvas'),ctx=c.getContext('2d')
 function city(){
